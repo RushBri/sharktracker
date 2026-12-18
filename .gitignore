@@ -1,0 +1,18 @@
+# Virtual environment
+.venv/
+
+# Python bytecode (auto-generated, not our code)
+__pycache__/
+*.pyc
+
+# Local database
+db.sqlite3
+
+# Secrets and local settings
+.env
+
+# Mac clutter
+.DS_Store
+
+# Editor settings
+.vscode/
