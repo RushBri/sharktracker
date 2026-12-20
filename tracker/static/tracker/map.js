@@ -23,6 +23,10 @@ function buildPopup(shark) {
     lastSeen.textContent =
         "Last ping: " + new Date(shark.timestamp).toLocaleString();
 
+    const link = document.createElement("a");
+    link.href = shark.detail_url;
+    link.textContent = "View details and path";
+
     container.appendChild(title);
     container.appendChild(species);
     container.appendChild(lastSeen);
@@ -34,6 +38,8 @@ function buildPopup(shark) {
         tag.style.fontWeight = "bold";
         container.appendChild(tag);
     }
+
+    container.appendChild(link);
 
     return container;
 }

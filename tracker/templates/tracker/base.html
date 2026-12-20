@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Shark Tracker{% endblock %}</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        .banner {
+            background: #b00020;
+            color: white;
+            padding: 12px 16px;
+            text-align: center;
+        }
+
+        .banner strong {
+            font-size: 1.1em;
+            letter-spacing: 0.05em;
+        }
+
+        .note {
+            background: #fff3cd;
+            color: #5c4400;
+            padding: 8px 16px;
+            font-size: 0.9em;
+        }
+
+        nav {
+            background: #1d3557;
+            padding: 10px 16px;
+        }
+
+        nav a {
+            color: white;
+            margin-right: 16px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .page {
+            padding: 16px;
+        }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+    <div class="banner">
+        <strong>SIMULATED DATA</strong> &mdash; these sharks are computer-generated, not real animals.
+    </div>
+
+    <div class="note">
+        This is a portfolio project, not a safety system. Real tags only report when
+        a shark surfaces, so any future alert would mean "detected near here recently,"
+        never "a shark is there now."
+    </div>
+
+    <nav>
+        <a href="{% url 'tracker:map' %}">Map</a>
+        <a href="{% url 'tracker:shark_list' %}">Sharks</a>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,109 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+
+{% block title %}{{ shark.name }} - Shark Tracker{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        max-width: 700px;
+    }
+
+    th,
+    td {
+        text-align: left;
+        padding: 8px 12px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background: #f1f3f5;
+    }
+
+    .sim-tag {
+        color: #b00020;
+        font-weight: bold;
+    }
+
+    .facts {
+        margin-bottom: 24px;
+    }
+
+    #status {
+        font-size: 0.9em;
+    }
+
+    .track-note {
+        font-size: 0.85em;
+        color: #555;
+        margin-top: 6px;
+    }
+
+    #track-map {
+        height: 55vh;
+        margin-bottom: 24px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page">
+    <p><a href="{% url 'tracker:shark_list' %}">&larr; All sharks</a></p>
+
+    <h1>
+        {{ shark.name }}
+        {% if shark.is_simulated %}<span class="sim-tag">(SIMULATED)</span>{% endif %}
+    </h1>
+
+    <div class="facts">
+        <p><strong>Species:</strong> {{ shark.species }}</p>
+        <p><strong>Length:</strong> {{ shark.length_m|default:"Unknown" }}{% if shark.length_m %} m{% endif %}</p>
+        <p><strong>Weight:</strong> {{ shark.weight_kg|default:"Unknown" }}{% if shark.weight_kg %} kg{% endif %}</p>
+        <p><strong>Total pings recorded:</strong> {{ ping_count }}</p>
+    </div>
+
+    <h2>Path</h2>
+    <p id="status">Loading path...</p>
+    <div id="track-map" data-url="{% url 'tracker:shark_track_json' shark.id %}"></div>
+    <p class="track-note">
+        The line connects the positions we know about, in time order. It is not a
+        confirmed swimming route, because the shark could have gone anywhere between
+        two pings. The large red dot is the latest known position.
+    </p>
+
+    <h2>Most recent pings</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Time (UTC)</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ping in recent_pings %}
+            <tr>
+                <td>{{ ping.timestamp|date:"M j, Y H:i" }}</td>
+                <td>{{ ping.latitude|floatformat:3 }}</td>
+                <td>{{ ping.longitude|floatformat:3 }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">No pings yet. Run <code>python manage.py fetch_pings</code>.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{% static 'tracker/track.js' %}"></script>
+{% endblock %}
