@@ -1,0 +1,15 @@
+{% extends "tracker/base.html" %}
+
+{% block title %}Delete {{ area.name }}{% endblock %}
+
+{% block content %}
+<h1>Delete "{{ area.name }}"?</h1>
+
+<p>This will also delete any alert history tied to this area.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, delete it</button>
+    <a href="{% url 'tracker:area_list' %}">Cancel</a>
+</form>
+{% endblock %}

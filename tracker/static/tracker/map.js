@@ -1,66 +1,77 @@
+// Find the map box on the page and read the two data addresses from it.
 const mapElement = document.getElementById("map");
-const statusElement = document.getElementById("status");
-const dataUrl = mapElement.dataset.url;
+const sharksUrl = mapElement.dataset.url;
+const areasUrl = mapElement.dataset.areasUrl;
 
-const map = L.map("map").setView([40.0, -72.2], 7);
+// Create the map, centered near Long Island, zoomed out to see the coast.
+const map = L.map("map").setView([40.5, -72.5], 7);
 
+// Add the background map pictures (tiles) from OpenStreetMap.
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 }).addTo(map);
 
-function buildPopup(shark) {
-    const container = document.createElement("div");
-
-    const title = document.createElement("strong");
-    title.textContent = shark.name;
-
-    const species = document.createElement("div");
-    species.textContent = shark.species;
-
-    const lastSeen = document.createElement("div");
-    lastSeen.textContent =
-        "Last ping: " + new Date(shark.timestamp).toLocaleString();
-
-    const link = document.createElement("a");
-    link.href = shark.detail_url;
-    link.textContent = "View details and path";
-
-    container.appendChild(title);
-    container.appendChild(species);
-    container.appendChild(lastSeen);
-
-    if (shark.is_simulated) {
-        const tag = document.createElement("div");
-        tag.textContent = "SIMULATED";
-        tag.style.color = "#b00020";
-        tag.style.fontWeight = "bold";
-        container.appendChild(tag);
-    }
-
-    container.appendChild(link);
-
-    return container;
-}
-
-async function loadSharks() {
-    const response = await fetch(dataUrl);
+// Ask the server for data. Returns the parsed JSON, or null if the request failed.
+async function getJson(url) {
+    const response = await fetch(url);
     if (!response.ok) {
-        throw new Error("Server answered with status " + response.status);
+        console.error("Request failed:", url, response.status);
+        return null;
     }
-
-    const data = await response.json();
-
-    for (const shark of data.sharks) {
-        const marker = L.marker([shark.latitude, shark.longitude]).addTo(map);
-        marker.bindPopup(buildPopup(shark));
-    }
-
-    statusElement.textContent = data.sharks.length + " sharks shown (simulated).";
+    return await response.json();
 }
 
-loadSharks().catch(function (error) {
-    console.error(error);
-    statusElement.textContent = "Could not load shark data. See the console.";
-});
+// Draw one marker per shark.
+async function drawSharks() {
+    const data = await getJson(sharksUrl);
+    if (data === null) {
+        return;
+    }
+
+    data.sharks.forEach((shark) => {
+        const popup = document.createElement("div");
+
+        const title = document.createElement("strong");
+        title.textContent = shark.name;
+        popup.appendChild(title);
+
+        const details = document.createElement("div");
+        details.textContent =
+            shark.species + " | last ping " + shark.timestamp +
+            (shark.is_simulated ? " (SIMULATED)" : "");
+        popup.appendChild(details);
+
+        const link = document.createElement("a");
+        link.href = shark.detail_url;
+        link.textContent = "View details and path";
+        popup.appendChild(link);
+
+        L.marker([shark.latitude, shark.longitude]).addTo(map).bindPopup(popup);
+    });
+}
+
+// Draw one circle per watched area (empty list if logged out).
+async function drawAreas() {
+    const data = await getJson(areasUrl);
+    if (data === null) {
+        return;
+    }
+
+    data.areas.forEach((area) => {
+        const popup = document.createElement("div");
+        popup.textContent = area.name + " (" + area.radius_km + " km)";
+
+        L.circle([area.latitude, area.longitude], {
+            radius: area.radius_km * 1000, // kilometers -> meters
+            color: "darkorange",
+            dashArray: "6",
+        })
+            .addTo(map)
+            .bindPopup(popup);
+    });
+}
+
+drawSharks();
+drawAreas();

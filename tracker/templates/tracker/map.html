@@ -21,8 +21,8 @@
 {% block content %}
 <p id="status">Loading sharks...</p>
 
-<div id="map" data-url="{% url 'tracker:latest_sharks_json' %}"></div>
-{% endblock %}
+<div id="map" data-url="{% url 'tracker:latest_sharks_json' %}" data-areas-url="{% url 'tracker:my_areas_json' %}">
+</div>{% endblock %}
 
 {% block scripts %}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"

@@ -1,0 +1,19 @@
+{% extends "tracker/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<p>
+    Tip: in Google Maps, right-click a spot and click the coordinates at the top
+    of the menu to copy them. Jones Beach is roughly 40.59, -73.50.
+</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+    <a href="{% url 'tracker:area_list' %}">Cancel</a>
+</form>
+{% endblock %}

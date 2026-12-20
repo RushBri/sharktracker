@@ -1,8 +1,14 @@
+from .forms import WatchedAreaForm
+from .models import Ping, Shark, WatchedArea
+
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth import login
+from django.contrib.auth.forms import UserCreationForm
 from django.http import JsonResponse
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, render,redirect
 from django.urls import reverse
 
-from .models import Ping, Shark
+
 
 def map_page(request):
     return render(request, "tracker/map.html")
@@ -87,3 +93,81 @@ def shark_track_json(request, shark_id):
             "pings": pings_data,
         }
     )
+
+
+def signup(request):
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect("tracker:map")
+    else:
+        form = UserCreationForm()
+    return render(request, "registration/signup.html", {"form": form})
+
+@login_required
+def area_list(request):
+    areas = WatchedArea.objects.filter(user=request.user).order_by("name")
+    return render(request, "tracker/area_list.html", {"areas": areas})
+
+
+@login_required
+def area_create(request):
+    if request.method == "POST":
+        form = WatchedAreaForm(request.POST)
+        if form.is_valid():
+            area = form.save(commit=False)
+            area.user = request.user
+            area.save()
+            return redirect("tracker:area_list")
+    else:
+        form = WatchedAreaForm()
+    return render(
+        request,
+        "tracker/area_form.html",
+        {"form": form, "title": "Add a watched area"},
+    )
+
+@login_required
+def area_edit(request, area_id):
+    area = get_object_or_404(WatchedArea, id=area_id, user=request.user)
+    if request.method == "POST":
+        form = WatchedAreaForm(request.POST, instance=area)
+        if form.is_valid():
+            form.save()
+            return redirect("tracker:area_list")
+    else:
+        form = WatchedAreaForm(instance=area)
+    return render(
+        request,
+        "tracker/area_form.html",
+        {"form": form, "title": f"Edit {area.name}"},
+    )
+
+
+@login_required
+def area_delete(request, area_id):
+    area = get_object_or_404(WatchedArea, id=area_id, user=request.user)
+    if request.method == "POST":
+        area.delete()
+        return redirect("tracker:area_list")
+    return render(request, "tracker/area_confirm_delete.html", {"area": area})
+
+
+def my_areas_json(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({"areas": []})
+
+    areas = WatchedArea.objects.filter(user=request.user)
+    data = [
+        {
+            "id": area.id,
+            "name": area.name,
+            "latitude": area.latitude,
+            "longitude": area.longitude,
+            "radius_km": area.radius_km,
+        }
+        for area in areas
+    ]
+    return JsonResponse({"areas": data})

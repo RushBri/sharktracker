@@ -9,4 +9,4 @@ A Django web app that maps tagged-shark positions and sends alerts when a shark 
 
 ## Status
 
-Status: Phase 4 complete (shark list, detail pages, and tracks on simulated data)
+Status: Phase 5 is complete (user accounts and personal watched areas)

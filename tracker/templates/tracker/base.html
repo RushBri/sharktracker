@@ -68,6 +68,18 @@
     <nav>
         <a href="{% url 'tracker:map' %}">Map</a>
         <a href="{% url 'tracker:shark_list' %}">Sharks</a>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'tracker:area_list' %}">My areas</a>
+        <span>Hello, {{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit">Log out</button>
+        </form>
+        {% else %}
+        <a href="{% url 'login' %}">Log in</a>
+        <a href="{% url 'tracker:signup' %}">Sign up</a>
+        {% endif %}
     </nav>
 
     {% block content %}{% endblock %}

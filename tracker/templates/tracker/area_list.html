@@ -1,0 +1,45 @@
+{% extends "tracker/base.html" %}
+
+{% block title %}My watched areas{% endblock %}
+
+{% block content %}
+<h1>My watched areas</h1>
+
+<p>
+    You'll be notified when a shark ping lands inside one of these circles.
+    Remember: pings are delayed, so an alert means "detected near here recently,"
+    not "a shark is there right now."
+</p>
+
+<p><a href="{% url 'tracker:area_create' %}">Add a watched area</a></p>
+
+{% if areas %}
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+            <th>Radius (km)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for area in areas %}
+        <tr>
+            <td>{{ area.name }}</td>
+            <td>{{ area.latitude }}</td>
+            <td>{{ area.longitude }}</td>
+            <td>{{ area.radius_km }}</td>
+            <td>
+                <a href="{% url 'tracker:area_edit' area.id %}">Edit</a>
+                <a href="{% url 'tracker:area_delete' area.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>You aren't watching any areas yet.</p>
+{% endif %}
+{% endblock %}
