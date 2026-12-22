@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'tracker',
+    "django_q",  # the package is django-q2, but the app is named django_q
 ]
 
 MIDDLEWARE = [
@@ -140,3 +141,14 @@ MAILERS = {
 }
 
 DEFAULT_FROM_EMAIL = "alerts@sharktracker.local"
+
+Q_CLUSTER = {
+    "name": "sharktracker",
+    "orm": "default",
+    "workers": 1,
+    "timeout": 60,
+    "retry": 120,
+    "catch_up": False,
+    "max_attempts": 3,   
+}
+

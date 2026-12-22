@@ -18,6 +18,7 @@ class Ping(models.Model):
     latitude = models.FloatField()
     longitude = models.FloatField()
     timestamp = models.DateTimeField()  # when the ping was recorded
+    checked = models.BooleanField(default=False)
 
     class Meta:
         constraints = [
@@ -48,7 +49,8 @@ class Alert(models.Model):
     ping = models.ForeignKey(Ping, on_delete=models.CASCADE)
     watched_area = models.ForeignKey(WatchedArea, on_delete=models.CASCADE)
     sent_at = models.DateTimeField(auto_now_add=True)
-
+    emailed_at = models.DateTimeField(null=True, blank=True)
+    
     class Meta:
         constraints = [
             models.UniqueConstraint(

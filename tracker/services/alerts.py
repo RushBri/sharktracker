@@ -1,7 +1,13 @@
-from tracker.geo import find_matches
-from tracker.models import Alert, WatchedArea
+import logging
+
 from django.conf import settings
 from django.core.mail import send_mail
+
+from tracker.geo import find_matches
+from tracker.models import Alert, Ping, WatchedArea
+from django.utils import timezone
+
+logger = logging.getLogger(__name__)
 
 
 def send_alert_email(alert):
@@ -19,8 +25,21 @@ def send_alert_email(alert):
     send_mail(subject, message, settings.DEFAULT_FROM_EMAIL, [alert.user.email])
 
 
+def send_pending_emails():
+    """Try every alert whose email step isn't finished."""
+    for alert in Alert.objects.filter(emailed_at__isnull=True):
+        try:
+            send_alert_email(alert)
+        except Exception:
+            logger.exception("Email failed for alert %s", alert.id)
+        else:
+            alert.emailed_at = timezone.now()
+            alert.save(update_fields=["emailed_at"])
+
+
 def create_alerts(pings):
-    """Save an Alert for each new match and return the new ones."""
+    """Save alerts for new matches, tick off the pings, then send emails."""
+    pings = list(pings)
     areas = WatchedArea.objects.select_related("user")
     new_alerts = []
 
@@ -32,6 +51,7 @@ def create_alerts(pings):
         )
         if created:
             new_alerts.append(alert)
-            send_alert_email(alert)
 
+    Ping.objects.filter(id__in=[ping.id for ping in pings]).update(checked=True)
+    send_pending_emails()
     return new_alerts
