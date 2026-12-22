@@ -3,6 +3,8 @@ from django.core.management.base import BaseCommand
 from tracker.datasources.base import DataSource
 from tracker.datasources.simulator import SimulatorSource
 from tracker.models import Ping, Shark
+from tracker.models import Ping
+from tracker.services.alerts import create_alerts
 
 
 def get_data_source() -> DataSource:
@@ -14,6 +16,7 @@ class Command(BaseCommand):
     help = "Fetch new shark pings from the data source and save them."
 
     def handle(self, *args, **options):
+        last_id = Ping.objects.order_by("-id").values_list("id", flat=True).first() or 0
         source = get_data_source()
         pings = source.fetch_new_pings()
 
@@ -49,3 +52,6 @@ class Command(BaseCommand):
                 f"{created_count} new, {skipped_count} duplicates skipped."
             )
         )
+        new_pings = Ping.objects.filter(id__gt=last_id).select_related("shark")
+        alerts = create_alerts(new_pings)
+        self.stdout.write(f"Created {len(alerts)} new alerts.")

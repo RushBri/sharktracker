@@ -1,5 +1,5 @@
 from .forms import WatchedAreaForm
-from .models import Ping, Shark, WatchedArea
+from .models import Ping, Shark, WatchedArea,Alert
 
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login
@@ -171,3 +171,13 @@ def my_areas_json(request):
         for area in areas
     ]
     return JsonResponse({"areas": data})
+
+
+@login_required
+def alert_list(request):
+    alerts = (
+        Alert.objects.filter(user=request.user)
+        .select_related("shark", "ping", "watched_area")
+        .order_by("-ping__timestamp")
+    )
+    return render(request, "tracker/alert_list.html", {"alerts": alerts})

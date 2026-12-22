@@ -1,0 +1,17 @@
+{% extends "tracker/base.html" %}
+
+{% block content %}
+<h1>Alerts history</h1>
+<p>Detections are delayed. They do not mean a shark is there now.</p>
+<ul>
+    {% for alert in alerts %}
+    <li>
+        {% if alert.shark.is_simulated %}[SIMULATED]{% endif %}
+        {{ alert.shark.name }} was detected near {{ alert.watched_area.name }}
+        on {{ alert.ping.timestamp|date:"M j, Y H:i e" }}
+    </li>
+    {% empty %}
+    <li>No alerts yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

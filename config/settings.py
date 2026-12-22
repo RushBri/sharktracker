@@ -131,3 +131,12 @@ MAILERS = {
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 LOGIN_REDIRECT_URL = "tracker:map"
 LOGOUT_REDIRECT_URL = "tracker:map"
+
+
+MAILERS = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.console.EmailBackend",
+    },
+}
+
+DEFAULT_FROM_EMAIL = "alerts@sharktracker.local"
