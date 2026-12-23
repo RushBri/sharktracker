@@ -152,3 +152,4 @@ Q_CLUSTER = {
     "max_attempts": 3,   
 }
 
+FETCH_MIN_INTERVAL_SECONDS = 240  # 4 minutes

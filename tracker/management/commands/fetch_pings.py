@@ -3,7 +3,8 @@ from django.core.management.base import BaseCommand
 from tracker.datasources.base import DataSource           
 from tracker.datasources.simulator import SimulatorSource
 from tracker.models import Ping, Shark,Alert
-from tracker.services.alerts import create_alerts          
+from tracker.services.alerts import create_alerts      
+from tracker.ratelimit import allow_fetch    
 
 
 def get_data_source() -> DataSource:
@@ -16,7 +17,11 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         source = get_data_source()
-        pings = source.fetch_new_pings()
+        if allow_fetch(type(source).__name__):
+            pings = source.fetch_new_pings()
+        else:
+            pings = []
+            self.stdout.write("Skipped fetching: asked too recently.")
 
         created_count = 0
         skipped_count = 0

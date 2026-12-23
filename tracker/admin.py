@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Alert, Ping, Shark, WatchedArea
+from .models import Alert, Ping, Shark, WatchedArea,FetchState
 
 
 @admin.register(Shark)
@@ -21,3 +21,7 @@ class WatchedAreaAdmin(admin.ModelAdmin):
 @admin.register(Alert)
 class AlertAdmin(admin.ModelAdmin):
     list_display = ("user", "shark", "watched_area", "sent_at")
+
+
+
+admin.site.register(FetchState)

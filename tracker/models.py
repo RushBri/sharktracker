@@ -50,7 +50,7 @@ class Alert(models.Model):
     watched_area = models.ForeignKey(WatchedArea, on_delete=models.CASCADE)
     sent_at = models.DateTimeField(auto_now_add=True)
     emailed_at = models.DateTimeField(null=True, blank=True)
-    
+
     class Meta:
         constraints = [
             models.UniqueConstraint(
@@ -61,3 +61,11 @@ class Alert(models.Model):
 
     def __str__(self):
         return f"Alert for {self.user} - {self.shark.name} near {self.watched_area.name}"
+
+
+class FetchState(models.Model):
+    source = models.CharField(max_length=100, unique=True)
+    last_fetched_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self):
+        return f"{self.source}: {self.last_fetched_at}"
