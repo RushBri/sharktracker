@@ -8,12 +8,43 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
     #status {
-        padding: 6px 16px;
         font-size: 0.9em;
     }
 
     #map {
         height: 70vh;
+        border: 8px solid;
+        border-image: repeating-linear-gradient(45deg,
+                var(--text) 0 14px, var(--panel) 14px 28px) 8;
+        box-shadow: 0 0 24px rgba(62, 230, 224, 0.4);
+    }
+
+    /* Darken only the map pictures, not the markers */
+    #map .leaflet-tile {
+        filter: invert(1) hue-rotate(180deg) brightness(0.9);
+    }
+
+    .shark-marker {
+        background: var(--glow);
+        border: 2px solid white;
+        border-radius: 50%;
+        animation: sonar 2s ease-out infinite;
+    }
+
+    #map .leaflet-popup-content-wrapper,
+    #map .leaflet-popup-tip {
+        background: var(--panel);
+        color: var(--text);
+    }
+
+    #map .leaflet-popup-content a {
+        color: var(--glow);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .shark-marker {
+            animation: none;
+        }
     }
 </style>
 {% endblock %}

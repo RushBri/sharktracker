@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,52 +6,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Shark Tracker{% endblock %}</title>
-
-    <style>
-        body {
-            margin: 0;
-            font-family: sans-serif;
-        }
-
-        .banner {
-            background: #b00020;
-            color: white;
-            padding: 12px 16px;
-            text-align: center;
-        }
-
-        .banner strong {
-            font-size: 1.1em;
-            letter-spacing: 0.05em;
-        }
-
-        .note {
-            background: #fff3cd;
-            color: #5c4400;
-            padding: 8px 16px;
-            font-size: 0.9em;
-        }
-
-        nav {
-            background: #1d3557;
-            padding: 10px 16px;
-        }
-
-        nav a {
-            color: white;
-            margin-right: 16px;
-            text-decoration: none;
-        }
-
-        nav a:hover {
-            text-decoration: underline;
-        }
-
-        .page {
-            padding: 16px;
-        }
-    </style>
-
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Source+Sans+3:wght@400;600&display=swap">
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
     {% block extra_head %}{% endblock %}
 </head>
 
@@ -65,25 +23,30 @@
         never "a shark is there now."
     </div>
 
-    <nav>
-        <a href="{% url 'tracker:map' %}">Map</a>
-        <a href="{% url 'tracker:shark_list' %}">Sharks</a>
+    <header>
+        <nav>
+            <a href="{% url 'tracker:map' %}">Map</a>
+            <a href="{% url 'tracker:shark_list' %}">Sharks</a>
 
-        {% if user.is_authenticated %}
-        <a href="{% url 'tracker:area_list' %}">My areas</a>
-        <a href="{% url 'tracker:alert_list' %}">Alerts</a>
-        <span>Hello, {{ user.username }}</span>
-        <form method="post" action="{% url 'logout' %}" style="display: inline;">
-            {% csrf_token %}
-            <button type="submit">Log out</button>
-        </form>
-        {% else %}
-        <a href="{% url 'login' %}">Log in</a>
-        <a href="{% url 'tracker:signup' %}">Sign up</a>
-        {% endif %}
-    </nav>
+            {% if user.is_authenticated %}
+            <a href="{% url 'tracker:area_list' %}">My areas</a>
+            <a href="{% url 'tracker:alert_list' %}">Alerts</a>
+            <span>Hello, {{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit">Log out</button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}">Log in</a>
+            <a href="{% url 'tracker:signup' %}">Sign up</a>
+            {% endif %}
+        </nav>
+        <span class="brand"><span class="ping"></span>Shark Tracker</span>
+    </header>
 
-    {% block content %}{% endblock %}
+    <div class="page">
+        {% block content %}{% endblock %}
+    </div>
 
     {% block scripts %}{% endblock %}
 </body>

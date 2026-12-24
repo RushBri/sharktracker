@@ -52,7 +52,10 @@ async function drawSharks() {
         link.textContent = "View details and path";
         popup.appendChild(link);
 
-        L.marker([shark.latitude, shark.longitude]).addTo(map).bindPopup(popup);
+        const icon = L.divIcon({ className: "shark-marker", iconSize: [16, 16] });
+        L.marker([shark.latitude, shark.longitude], { icon: icon })
+            .addTo(map)
+            .bindPopup(popup);
     });
 }
 
@@ -72,7 +75,7 @@ async function drawAreas() {
 
         L.circle([area.latitude, area.longitude], {
             radius: area.radius_km * 1000, // kilometers -> meters
-            color: "darkorange",
+            color: "#FF8A5B",
             dashArray: "6",
         })
             .addTo(map)
@@ -101,7 +104,7 @@ async function drawSightings() {
 
         L.circleMarker([sighting.latitude, sighting.longitude], {
             radius: 6,
-            color: "purple",
+            color: "#C58BFF",
         })
             .addTo(map)
             .bindPopup(popup);

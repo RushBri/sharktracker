@@ -1,0 +1,158 @@
+:root {
+  --deep: #0A2A3B;
+  --panel: #11405A;
+  --glow: #3EE6E0;
+  --buoy: #FF8A5B;
+  --text: #EAF6F8;
+}
+
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+.banner {
+  background: var(--buoy);
+  color: var(--deep);
+  padding: 10px 16px;
+  text-align: center;
+}
+
+.note {
+  background: #06202E;
+  color: var(--buoy);
+  padding: 8px 16px;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+header {
+  background: var(--panel);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 20px var(--glow);
+}
+
+nav a {
+  margin-right: 20px;
+  text-decoration: none;
+}
+
+nav span {
+  margin-right: 12px;
+}
+
+a {
+  color: var(--glow);
+  transition: text-shadow 0.2s;
+}
+
+a:hover {
+  text-shadow: 0 0 8px var(--glow);
+}
+
+button {
+  background: var(--glow);
+  color: var(--deep);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+button:hover {
+  box-shadow: 0 0 12px var(--glow);
+}
+
+.page {
+  padding: 24px;
+}
+
+body {
+  font-family: "Source Sans 3", system-ui, sans-serif;
+}
+
+h1, h2, h3, .brand {
+  font-family: "Barlow Semi Condensed", system-ui, sans-serif;
+}
+
+.brand {
+  font-size: 1.5rem;
+  margin-right: 32px;
+}
+
+.ping {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 12px;
+  border-radius: 50%;
+  background: var(--glow);
+  animation: sonar 2s ease-out infinite;
+}
+
+@keyframes sonar {
+  from { box-shadow: 0 0 0 0 var(--glow); }
+  to   { box-shadow: 0 0 0 14px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ping { animation: none; }
+}
+
+
+h1 {
+  font-size: 2.2rem;
+  margin-top: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+}
+
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--deep);
+}
+
+tr:hover td {
+  background: #17516F;
+}
+
+.page ul {
+  list-style: none;
+  padding: 0;
+}
+
+.page ul li {
+  background: var(--panel);
+  border-left: 4px solid var(--glow);
+  padding: 12px 16px;
+  margin-bottom: 8px;
+}
+
+input, select, textarea {
+  background: #06202E;
+  color: var(--text);
+  border: 1px solid #3B7A91;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--glow);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.page table th {
+  background: #06202E;
+  color: var(--glow);
+  border-bottom: 2px solid var(--glow);
+}
