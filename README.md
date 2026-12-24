@@ -4,9 +4,7 @@
 
 A Django app that shows tagged sharks on a map and alerts you when one is detected near a beach you're watching. This is my second Python project.
 
-**The sharks are simulated for now.** I'm waiting to hear back from OCEARCH about using their real data.
-
-**This is not a safety system.** Shark tags only report when the shark surfaces, so the data is delayed. An alert means a shark was detected near there recently, not that it's there now. Don't use this to decide if it's safe to swim.
+Shark Tracker's tracked sharks and alerts use simulated data. I asked OCEARCH for permission to use their tracking data and they declined. The map also shows a small set of historical white shark sightings from OBIS, credited to their sources. This is not live tracking or a safety system.
 
 ## What it does
 

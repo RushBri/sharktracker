@@ -17,5 +17,6 @@ urlpatterns = [
     path("areas/<int:area_id>/delete/", views.area_delete, name="area_delete"),
     path("api/areas/mine/", views.my_areas_json, name="my_areas_json"),
     path("alerts/", views.alert_list, name="alert_list"),
+    path("api/sightings/", views.sightings_json, name="sightings_json"),
     
 ]

@@ -2,6 +2,7 @@
 const mapElement = document.getElementById("map");
 const sharksUrl = mapElement.dataset.url;
 const areasUrl = mapElement.dataset.areasUrl;
+const sightingsUrl = mapElement.dataset.sightingsUrl;
 
 // Create the map, centered near Long Island, zoomed out to see the coast.
 const map = L.map("map").setView([40.5, -72.5], 7);
@@ -22,6 +23,9 @@ async function getJson(url) {
     }
     return await response.json();
 }
+
+
+
 
 // Draw one marker per shark.
 async function drawSharks() {
@@ -52,6 +56,9 @@ async function drawSharks() {
     });
 }
 
+
+
+
 // Draw one circle per watched area (empty list if logged out).
 async function drawAreas() {
     const data = await getJson(areasUrl);
@@ -73,5 +80,38 @@ async function drawAreas() {
     });
 }
 
+// Draw one small purple dot per historical sighting, then update the status line.
+async function drawSightings() {
+    const status = document.getElementById("status");
+    const data = await getJson(sightingsUrl);
+
+    if (data === null || data.sightings.length === 0) {
+        status.textContent =
+            "Markers are SIMULATED sharks. Historical sightings are unavailable right now.";
+        return;
+    }
+
+    data.sightings.forEach((sighting) => {
+        const popup = document.createElement("div");
+        popup.textContent =
+            "Historical sighting, " + sighting.date +
+            " | " + sighting.dataset +
+            " | Credit: " + sighting.credit +
+            ", via OBIS | License: " + sighting.license;
+
+        L.circleMarker([sighting.latitude, sighting.longitude], {
+            radius: 6,
+            color: "purple",
+        })
+            .addTo(map)
+            .bindPopup(popup);
+    });
+
+    status.textContent =
+        "Markers are SIMULATED sharks. Purple dots are historical sightings from OBIS, not live tracking.";
+}
+
+
 drawSharks();
 drawAreas();
+drawSightings();

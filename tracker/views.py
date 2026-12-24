@@ -9,6 +9,11 @@ from django.shortcuts import get_object_or_404, render,redirect
 from django.urls import reverse
 
 
+from django.core.cache import cache
+from .datasources.obis import fetch_sightings
+
+
+
 
 def map_page(request):
     return render(request, "tracker/map.html")
@@ -181,3 +186,14 @@ def alert_list(request):
         .order_by("-ping__timestamp")
     )
     return render(request, "tracker/alert_list.html", {"alerts": alerts})
+
+
+
+def sightings_json(request):
+    sightings = cache.get("obis_sightings")
+    if sightings is None:
+        sightings = fetch_sightings()
+        if sightings:
+            cache.set("obis_sightings", sightings, 60 * 60 * 24)
+    licensed = [s for s in sightings if "creativecommons.org" in s["license"]]
+    return JsonResponse({"sightings": licensed})

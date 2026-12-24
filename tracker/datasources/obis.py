@@ -13,6 +13,7 @@ def clean_sighting(record):
         "date": record.get("eventDate", "")[:10],
         "dataset": record.get("datasetName", "Unknown dataset"),
         "license": record.get("license", "Check dataset page"),
+        "credit": record.get("rightsHolder", "Unknown"),
     }
 
 def fetch_sightings():
