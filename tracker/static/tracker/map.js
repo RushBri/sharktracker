@@ -90,7 +90,9 @@ async function drawSightings() {
 
     if (data === null || data.sightings.length === 0) {
         status.textContent =
-            "Markers are SIMULATED sharks. Historical sightings are unavailable right now.";
+            status.textContent =
+            status.textContent =
+            "Turquoise dots are SIMULATED sharks. Orange circles are beaches you watch: log in and add them under My areas. Historical sightings are unavailable right now.";
         return;
     }
 
@@ -111,7 +113,9 @@ async function drawSightings() {
     });
 
     status.textContent =
-        "Markers are SIMULATED sharks. Purple dots are historical sightings from OBIS, not live tracking.";
+        status.textContent =
+        status.textContent =
+        "Turquoise dots are SIMULATED sharks. Orange circles are beaches you watch: log in and add them under My areas. Purple dots are historical sightings from OBIS, not live tracking.";
 }
 
 
