@@ -141,18 +141,10 @@ STORAGES = {
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
-SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
-LOGIN_REDIRECT_URL = "tracker:map"
-LOGOUT_REDIRECT_URL = "tracker:map"
-
-
-MAILERS = {
     "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
+        "BACKEND": os.environ.get(
+            "EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
+        ),
     },
 }
 
