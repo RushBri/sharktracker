@@ -161,3 +161,5 @@ Q_CLUSTER = {
 }
 
 FETCH_MIN_INTERVAL_SECONDS = 240  # 4 minutes
+
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
