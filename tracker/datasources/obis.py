@@ -20,7 +20,7 @@ def fetch_sightings():
     params = {
         "scientificname": "Carcharodon carcharias",
         "geometry": "POLYGON((-76 38,-69 38,-69 42,-76 42,-76 38))",
-        "size": 5,
+        "size": 100,
     }
     try:
         response = requests.get(URL, params=params, timeout=10)
