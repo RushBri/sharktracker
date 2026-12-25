@@ -9,6 +9,7 @@ const map = L.map("map").setView([40.5, -72.5], 7);
 
 // Add the background map pictures (tiles) from OpenStreetMap.
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    referrerPolicy: "strict-origin-when-cross-origin",
     maxZoom: 19,
     attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',

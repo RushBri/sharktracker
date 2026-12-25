@@ -5,6 +5,7 @@ const dataUrl = mapElement.dataset.url;
 const map = L.map("track-map").setView([40.0, -72.2], 7);
 
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    referrerPolicy: "strict-origin-when-cross-origin",
     maxZoom: 19,
     attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
