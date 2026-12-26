@@ -33,12 +33,17 @@ class SimSharkSpec:
 
 
 SHARK_SPECS = [
-    SimSharkSpec("Sim Atlas", "Great white shark", 4.5, 900, 4.0, 40.30, -73.20),
-    SimSharkSpec("Sim Bella", "Shortfin mako", 3.0, 250, 6.0, 40.10, -72.40),
-    SimSharkSpec("Sim Cosmo", "Tiger shark", 3.8, 600, 3.0, 39.60, -73.40),
-    SimSharkSpec("Sim Dory", "Blue shark", 2.8, 150, 4.0, 39.90, -71.60),
-    SimSharkSpec("Sim Echo", "Common thresher", 3.2, 300, 3.5, 40.35, -71.00),
+    SimSharkSpec("Sim Bri", "Great white shark", 4.5, 900, 4.0, 40.30, -73.20),
+    SimSharkSpec("Sim JawShua", "Shortfin mako", 3.0, 250, 6.0, 40.10, -72.40),
+    SimSharkSpec("Sim Bittney", "Tiger shark", 3.8, 600, 3.0, 39.60, -73.40),
+    SimSharkSpec("Sim Sharkira", "Blue shark", 2.8, 150, 4.0, 39.90, -71.60),
+    SimSharkSpec("Sim Sharknado", "Common thresher", 3.2, 300, 3.5, 40.35, -71.00),
     SimSharkSpec("Sim Finn", "Great hammerhead", 3.5, 350, 4.5, 39.30, -72.50),
+    SimSharkSpec("Sim Jawsper", "Sand tiger shark", 2.7, 130, 2.5, 40.40, -73.50),
+    SimSharkSpec("Sim Finoncé", "Dusky shark", 3.1, 200, 4.0, 39.70, -72.90),
+    SimSharkSpec("Sim Jawsica", "Sandbar shark", 2.0, 70, 3.0, 40.20, -73.60),
+    SimSharkSpec("Sim Bitey", "Porbeagle", 2.5, 140, 4.5, 39.50, -71.20),
+    SimSharkSpec("Sim Gill", "Basking shark", 7.0, 3000, 3.0, 39.20, -73.00),
 ]
 
 def move(lat, lon, heading_deg, distance_km):
