@@ -7,6 +7,7 @@ A Django app that maps tagged-shark positions and creates an alert when one is d
 **Live demo:** https://sharktracker-j8f4.onrender.com (free hosting, so the first load may take about a minute)
 
 > **This is not a safety system.** The tracked sharks and alerts are **simulated**. Real tag pings are delayed, so even with real data an alert would mean "detected near here recently," not "a shark is there now."
+![Map showing simulated sharks and historical sightings](docs/map.png)
 
 I asked OCEARCH for permission to use their tracking data and they declined. The map also shows a small set of historical white shark sightings from OBIS, credited to their sources.
 
